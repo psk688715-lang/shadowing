@@ -206,9 +206,9 @@ body{margin:0;padding-top:env(safe-area-inset-top,0px)}
 <div id="toast" hidden></div>
 
 <script>
-const IV=[0,2,5,12,25,50,100];   // days until the next review, by step
+const IV=[0,4,10,25,60,120,240];   // days until the next review, by step
 const DAILY_REVIEW=15;          // at most this many reviews a day; the rest wait for later days
-const APP_VER='11.23-b';
+const APP_VER='11.30';
 const LESSON_LEN=10;          // cards per lesson
 const REVIEW_PER_LESSON=2;    // of those, due reviews when new cards remain
 const MIX_NOTES=4;           // new cards take turns between this many most recent notes
@@ -233,6 +233,10 @@ const isEn=s=>(String(s).match(/[A-Za-z]/g)||[]).length>(String(s).match(/[가-�
 function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)}
 function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 const today=()=>ymd(new Date());
+/* next due day for a right answer: the step's gap, or twice the days actually waited if longer (study is not daily) */
+function okDue(p,b){const last=p.d?addDays(-(IV[p.b||0]||0),p.d):today();
+  const waited=Math.round((new Date(today()+'T12:00')-new Date(last+'T12:00'))/864e5);
+  return addDays(Math.min(365,Math.max(IV[b],p.d?waited*2:0)))}
 function addDays(n,from){const d=from?new Date(from+'T12:00'):new Date();d.setDate(d.getDate()+n);return ymd(d)}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -329,6 +333,15 @@ function parseNote(md){
       if(!h0&&head.length>=3)continue;
       /* "영작 교정" (내가 쓴 문장 → 고친 문장) rows are corrections, not expression → meaning (11/23) */
       if(/내가 쓴|교정/.test(h0)||/교정/.test(h2))continue;
+      /* "반복 포인트 | 어디서 나왔나" lists where a point came back, not expression → meaning (11/30) */
+      if(/반복/.test(h0))continue;
+      /* "| A | B |" confusing pairs, each cell "expr (뜻)" → one pair card per row (11/30) */
+      if(head.length===2&&/^A$/i.test(h0)&&/^B$/i.test(strip(head[1]))){
+        const sp=x=>{const t=strip(x),m=t.match(/^([^()]+?)\s*\(([^()]+)\)\s*$/);return m?[m[1].trim(),m[2].trim()]:[t,'']};
+        for(const r of rows){if(!r[0])continue;const[e1,k1]=sp(r[0]),[e2,k2]=sp(r[1]||'');
+          cards.push({front:e1+'  vs  '+e2,back:e1+(k1?' = '+k1:'')+' / '+e2+(k2?' = '+k2:''),extras:[],sec:sec(),kind:'pair'})}
+        continue;
+      }
       /* minimal pairs (| 짧은 /ɪ/ | 긴 /iː/ | → sit 앉다 | seat 좌석) are pair cards */
       if(head.length===2&&/\/.+\//.test(head[0])&&/\/.+\//.test(head[1])&&rows.length&&rows.every(r=>/^[A-Za-z]/.test(r[0]||'')&&/^[A-Za-z]/.test(r[1]||''))){
         for(const r of rows)cards.push({front:strip(r[0])+'  ↔  '+strip(r[1]),back:strip(head[0])+' ↔ '+strip(head[1]),extras:[],sec:sec(),kind:'pair'});
@@ -472,7 +485,7 @@ async function flush(){
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
 function grow(c,ok){
   const p=getP(c)||{b:0};let b=p.b||0;
-  if(ok){b=Math.min(b+1,IV.length-1);setP(c,{b,d:addDays(IV[b])})}
+  if(ok){b=Math.min(b+1,IV.length-1);setP(c,{b,d:okDue(p,b)})}
   else setP(c,{b:Math.max(b-2,0),d:addDays(1)});
 }
 function addXP(n){S.stats.days[today()]=(S.stats.days[today()]||0)+n;dirty.add('stats');queueSave()}
@@ -1071,7 +1084,7 @@ function buildFC(){const F=S.fc;let list=allCards();const k=dueKeys();list=F.dec
 function fgrade(g){
   const F=S.fc,c=F.queue[F.qi]?cardByKey(F.queue[F.qi]):null;if(!c||!F.flipped)return;
   const p=getP(c)||{b:0};let b=p.b||0;
-  if(g===3){b=Math.min(b+1,IV.length-1);setP(c,{b,d:addDays(IV[b])});F.done.known++}
+  if(g===3){b=Math.min(b+1,IV.length-1);setP(c,{b,d:okDue(p,b)});F.done.known++}
   else if(g===2){b=Math.max(b,1);setP(c,{b,d:addDays(1)});F.done.fuzzy++}
   else{setP(c,{b:Math.max(b-2,0),d:addDays(1)});F.done.miss++;F.queue.splice(Math.min(F.qi+4,F.queue.length),0,c.key)}
   F.qi++;F.flipped=false;F.started=true;render();
