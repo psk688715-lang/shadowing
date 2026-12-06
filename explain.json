@@ -538,5 +538,29 @@
  "+n-2026-11-23-3|buy time": {
   "유래": "buy = 대가를 주고 얻다. 시간을 물건처럼 사서 벌어 둔다 → 결정·결과를 늦춰 여유를 벌다.",
   "예문": "*This medication will buy us some time.* — 이 약으로 시간을 좀 벌 수 있어요.<br>*He was just stalling to buy time.* — 그는 시간을 벌려고 질질 끌고 있었어."
+ },
+ "+n-2026-12-03|Have you ever ~?": {
+  "유래": "have + 과거분사 = 지금 손에 '해 본 경험'을 가지고 있다. ever = 살면서 어느 때든. 그래서 '태어나서 지금까지 한 번이라도 ~해 본 적 있어?'가 돼요. 특정 날짜(yesterday 등)는 같이 못 써요.",
+  "예문": "*Have you ever tried Korean barbecue?* — 한국식 바비큐 먹어 본 적 있어?<br>*Have you ever had a reaction to this cream?* — 이 크림에 반응 생긴 적 있으세요?"
+ },
+ "+n-2026-12-03|I've never ~": {
+  "유래": "have + 과거분사(지금까지의 경험) + never(한 번도 아님) = 지금까지 경험 칸이 비어 있다. 과거형 I didn't는 '그때 안 했다', I've never는 '살면서 한 번도 안 해 봤다'.",
+  "예문": "*I've never been to Europe.* — 유럽엔 한 번도 안 가 봤어.<br>*I've never had Botox before.* — 보톡스는 한 번도 안 맞아 봤어요."
+ },
+ "+n-2026-12-03|I've been ~ for / since": {
+  "유래": "현재완료는 '선'. 과거 한 점에서 시작해 지금까지 쭉 이어진 선이에요. for + 기간(얼마 동안), since + 시작점(언제부터).",
+  "예문": "*I've been a dermatologist for ten years.* — 피부과 의사로 10년째 일하고 있어.<br>*She's been sick since Monday.* — 그녀는 월요일부터 계속 아파."
+ },
+ "+n-2026-12-03|I've been ~ing": {
+  "유래": "현재완료(지금까지 이어진 선) + 진행형(-ing, 하고 있는 중) = 얼마 전부터 지금까지 계속 하는 중. lately, recently와 잘 붙어요.",
+  "예문": "*I've been working out lately.* — 요즘 계속 운동하고 있어.<br>*Have you been using the cream every day?* — 크림을 매일 계속 바르고 계셨어요?"
+ },
+ "+n-2026-12-06|You don't get to complain.": {
+  "왜": "get to + 동사 = 그 행동까지 가서 닿다(기회·자격). 부정하면 '거기까지 못 간다' → 차단기가 내려와 있다 = 그럴 자격이 없다. 싸울 때 쓰는 센 말이에요.",
+  "예문": "*You don't get to tell me what to do.* — 네가 나한테 이래라저래라 할 자격 없어.<br>*You skipped every meeting, so you don't get to complain now.* — 회의 다 빠졌으니까 이제 와서 불평할 자격 없어."
+ },
+ "+n-2026-12-06|You don't have to complain.": {
+  "왜": "have to = 해야 할 숙제를 손에 들고 있다(의무). don't have to = 그 숙제가 없다 → 굳이 안 해도 된다. '하지 마(must not)'가 아니라 '안 해도 돼'라는 배려의 말이에요.",
+  "예문": "*You don't have to pay me back.* — 안 갚아도 돼.<br>*You don't have to come in early tomorrow.* — 내일 일찍 안 나와도 돼요."
  }
 }
