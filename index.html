@@ -208,7 +208,7 @@ body{margin:0;padding-top:env(safe-area-inset-top,0px)}
 <script>
 const IV=[0,4,10,25,60,120,240];   // days until the next review, by step
 const DAILY_REVIEW=15;          // at most this many reviews a day; the rest wait for later days
-const APP_VER='12.06';
+const APP_VER='12.07';
 const LESSON_LEN=10;          // cards per lesson
 const REVIEW_PER_LESSON=2;    // of those, due reviews when new cards remain
 const MIX_NOTES=4;           // new cards take turns between this many most recent notes
@@ -378,7 +378,7 @@ function parseNote(md){
     if(inQuiz){
       const qm=line.replace(/\\_/g,'_').match(/^(\d+)\.\s+(.*_{2,}.*)$/);
       /* quiz parts "### B. 빈칸 채우기" match answers under "**B.**" */
-      if(qm){quiz.push({n:+qm[1],q:qm[2].trim(),sec:h2,g:(h3.match(/^([A-Z])\./)||[])[1]||''});continue}
+      if(qm){quiz.push({n:+qm[1],q:qm[2].trim().replace(/_{2,}-_{2,}/g,'______'),sec:h2,g:(h3.match(/^([A-Z])\./)||[])[1]||''});continue}
       if(/<summary>/.test(line)){
         let j=i+1,txt='';
         while(j<L.length&&!/<\/details>/.test(L[j])){txt+=' '+L[j];j++}
