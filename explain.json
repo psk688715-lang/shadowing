@@ -562,5 +562,45 @@
  "+n-2026-12-06|You don't have to complain.": {
   "왜": "have to = 해야 할 숙제를 손에 들고 있다(의무). don't have to = 그 숙제가 없다 → 굳이 안 해도 된다. '하지 마(must not)'가 아니라 '안 해도 돼'라는 배려의 말이에요.",
   "예문": "*You don't have to pay me back.* — 안 갚아도 돼.<br>*You don't have to come in early tomorrow.* — 내일 일찍 안 나와도 돼요."
+ },
+ "+n-2026-12-07-2|succumb to one's injuries": {
+  "유래": "라틴어 sub(아래) + cumbere(눕다) = 아래로 눕다 → 버티다가 끝내 쓰러지다, 굴복하다. 뉴스에서는 '사고 직후가 아니라 치료받다가 끝내 숨졌다'는 뜻으로 써요.",
+  "예문": "*The victim later succumbed to his injuries in the hospital.* — 피해자는 이후 병원에서 끝내 숨졌다.<br>*I finally succumbed to temptation and ordered dessert.* — 결국 유혹에 져서 디저트를 시켰어."
+ },
+ "+n-2026-12-07-2|be ruled a homicide": {
+  "유래": "rule = 규칙 → 규칙에 따라 판정하다(심판·법원·검시관). homicide = 라틴어 homo(사람) + -cide(죽임) = 사람을 죽임. 검시관이 '타살'로 판정했다는 뉴스 문형이에요.",
+  "예문": "*The death was ruled a homicide.* — 그 죽음은 타살로 판정됐다.<br>*The judge ruled in our favor.* — 판사가 우리 쪽 손을 들어줬어."
+ },
+ "+n-2026-12-07-2|upgraded charges": {
+  "유래": "charge = 짐을 싣다(라틴어 carricare) → 사람에게 죄를 지우다 = 혐의. upgrade = 한 단계 위로 올리다. 피해자가 숨지면 폭행 → 살인처럼 혐의가 '올라가요'.",
+  "예문": "*Prosecutors upgraded the charges to murder.* — 검찰이 혐의를 살인으로 높였다.<br>*He's facing upgraded charges after the victim died.* — 피해자가 숨진 뒤 그는 더 무거운 혐의를 받고 있다."
+ },
+ "+n-2026-12-07-2|hate crime investigation": {
+  "유래": "hate crime = 인종·종교·성별 같은 '누구라서' 미워해서 저지른 범죄. investigation ← 라틴어 vestigium(발자국) = 발자국을 따라가 캐다 → 수사.",
+  "예문": "*Police opened a hate crime investigation.* — 경찰이 증오범죄 수사에 착수했다.<br>*The attack is being investigated as a hate crime.* — 그 공격은 증오범죄로 수사 중이다."
+ },
+ "+n-2026-12-07-2|world premiere": {
+  "유래": "premiere ← 프랑스어 première(첫 번째의, 여성형). 공연·영화의 '첫 상영'. world premiere = 전 세계에서 처음 공개. 발음은 프리미어(어).",
+  "예문": "*The movie had its world premiere in Seoul.* — 그 영화는 서울에서 세계 최초로 공개됐어.<br>*The show premieres next Friday.* — 그 드라마는 다음 주 금요일에 첫 방송해."
+ },
+ "+n-2026-12-07-2|open / bow / hit theaters": {
+  "유래": "open = 문을 열다 → 상영 시작. hit = 극장에 '탁 도착하다'. bow = 무대에 나와 인사(절)하다 → 처음 선보이다. bow는 Variety 같은 업계 기사에서 주로 써요.",
+  "예문": "*The film opens in theaters this Friday.* — 그 영화는 이번 주 금요일에 개봉해.<br>*It hits theaters worldwide next month.* — 다음 달 전 세계 극장에 걸려."
+ },
+ "+n-2026-12-07-2|territory": {
+  "유래": "라틴어 terra(땅) + -ory(장소) = 땅의 구역. 영화 업계에서는 배급권을 파는 단위인 '나라·지역 시장'을 territory라고 불러요.",
+  "예문": "*Korea is the first territory to release the film.* — 한국이 그 영화를 가장 먼저 개봉하는 지역이야.<br>*The movie sold rights in over 50 territories.* — 그 영화는 50개 넘는 지역에 판권이 팔렸어."
+ },
+ "+n-2026-12-07-2|advance ticket sales / pre-sales": {
+  "유래": "advance = 앞으로(ad) 나아감 → 미리. pre- = 미리. 개봉·공연 전에 '미리' 파는 표 = 사전 예매.",
+  "예문": "*Advance ticket sales hit a record high.* — 사전 예매가 역대 최고를 찍었어.<br>*Pre-sales open tomorrow at 10 a.m.* — 사전 예매는 내일 오전 10시에 열려."
+ },
+ "+n-2026-12-07-2|trickle-down effect": {
+  "유래": "trickle = 물이 똑똑 흘러내리다. 위(부자·대기업)에서 번 돈이 아래(서민)로 조금씩 흘러내려 온다는 그림 → 낙수효과.",
+  "예문": "*The export boom hasn't trickled down to ordinary households.* — 수출 호황이 아직 서민 가계까지 흘러내려 오지 않았어.<br>*Critics say the trickle-down effect is a myth.* — 비판론자들은 낙수효과가 허상이라고 말해."
+ },
+ "+n-2026-12-07-2|K-shaped recovery": {
+  "유래": "알파벳 K 모양: 한 점에서 갈라져 위쪽 획은 올라가고 아래쪽 획은 내려가요. 경기가 회복될 때 잘사는 쪽은 더 좋아지고 어려운 쪽은 더 나빠지는 양극화.",
+  "예문": "*Economists warn of a K-shaped recovery.* — 경제학자들은 K자형 회복을 경고해.<br>*Exporters are booming while small shops struggle — it's a K-shaped recovery.* — 수출 기업은 호황인데 작은 가게들은 힘들어. K자형 회복이야."
  }
 }

@@ -208,7 +208,7 @@ body{margin:0;padding-top:env(safe-area-inset-top,0px)}
 <script>
 const IV=[0,4,10,25,60,120,240];   // days until the next review, by step
 const DAILY_REVIEW=15;          // at most this many reviews a day; the rest wait for later days
-const APP_VER='12.07';
+const APP_VER='12.08';
 const LESSON_LEN=10;          // cards per lesson
 const REVIEW_PER_LESSON=2;    // of those, due reviews when new cards remain
 const MIX_NOTES=4;           // new cards take turns between this many most recent notes
@@ -363,7 +363,7 @@ function parseNote(md){
       const pair=head.length>=3&&/차이/.test(head[2]);
       const ko=/한국어/.test(head[0]);
       /* a two-column table of English opposites ("무너지는 쪽 | 다시 모으는 쪽") is a pair list, not expression → meaning */
-      if(head.length===2&&!/[A-Za-z]/.test(head.join(''))&&rows.length&&rows.every(r=>r[0]&&isEn(r[0])&&r[1]&&isEn(r[1])&&!/[가-힣]/.test(r[0]+r[1]))){
+      if(head.length===2&&(!/[A-Za-z]/.test(head.join(''))||head.every(h=>/[가-힣]/.test(h)))&&rows.length&&rows.every(r=>r[0]&&isEn(r[0])&&r[1]&&isEn(r[1])&&!/[가-힣]/.test(r[0]+r[1]))){
         for(const r of rows)cards.push({front:strip(r[0])+'  ↔  '+strip(r[1]),back:strip(head[0])+' ↔ '+strip(head[1]),extras:[],sec:sec(),kind:'pair'});
         continue;
       }
